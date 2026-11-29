@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Reporting and alerting"
@@ -40,6 +40,8 @@ all day long.
 Alerting and scheduled reporting
 are two common methods that make
 computers do the heavy lifting.
+
+How do we implement it in OpenSearch?
 
 What are some relevant considerations?
 
@@ -144,13 +146,7 @@ good alternative.
 
 Aid recurring tasks such as
 capacity planning and
-threat hunting.  
-
-Export relevant information
-to external systems.  
-
-Show that we are actually doing
-things without noisy alerts.
+alert review.
 
 ![bg right:30%](images/25-abandoned_wall.jpg)
 
@@ -214,7 +210,7 @@ Any other suggestions?
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Kuhnmi (CC BY 2.0)" -->
-Let's have a look at how alerts
+Let's take a look at how alerts
 and reporting can be configured
 in OpenSearch Dashboards!
 
@@ -230,8 +226,9 @@ not a one-off effort.
 Just giving it some thought
 will take you quite far!
 
-If you have multiple tools producing
-alerts, have a look at tools like
+If you got multiple tools producing
+alerts or a need for "advanced routing",
+have a look at tools like
 [PagerDuty](https://comparecamp.com/media/uploads/2019/02/PagerDuty-dashboard.png) and [Grafana OnCall](https://grafana.com/oss/oncall/).
 
 ![bg right:30%](images/25-lake_street_bridge.jpg)

@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Enrichment"
@@ -34,16 +34,16 @@ style: |
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Jason Thibault (CC BY 2.0)" -->
 "Enrichment" is the process of improving
-the value of our logs.  
+the usefulness of our logs.  
 
-Often this means providing useful context
-for analysts and machines alike.  
+Often this means providing context
+for analysts and machines.  
 
 We've already played around with adding
 GeoIP information.  
   
 Let's look at some more examples and
-how to implement them in OpenSearch.
+how to implement them in our stack!
 
 ![bg right:30%](images/24-palais_des_congres.jpg)
 
@@ -54,7 +54,8 @@ how to implement them in OpenSearch.
 - IP type (residential, cloud, proxy, etc.)
 - Current host patch level
 - Vulnerability scan and/or Shodan results
-- All kinds of CMDB data!
+
+(Super useful to integrate with CMDB!)
 
 ![bg right:30%](images/24-silicon_wafer.jpg)
 
@@ -76,11 +77,12 @@ ingestion or at search-time.
 Like with field parsing, both have
 their pros/cons.  
 
-Current relevance _VS_ Historic accuracy.  
+Current relevance _VS_ Historic accuracy\*.  
 
 "This IP address is used by evildoers now"
 _VS_
-"This IP address was used by evildoers then".
+"We knew this IP address was
+used by evildoers then".
 
 ![bg right:30%](images/24-brick_hole.jpg)
 
@@ -90,12 +92,14 @@ _VS_
 - GeoIP and user agent
 - DNS (forward/reverse lookups)
 - ["Translate"](www.elastic.co/docs/reference/logstash/plugins/plugins-filters-translate)
-- [J**DB**C](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-translate) and Memcached
+- [J**DB**C](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-translate)
 - HTTP client (for APIs)
 
 ...and as always, "ruby"!
 
 ![bg right:30%](images/24-polar_bear.jpg)
+
+<!-- https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-jdbc_streaming -->
 
 ---
 ## Why may DNS be interesting?

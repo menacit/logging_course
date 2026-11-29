@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Linux auditing"
@@ -70,7 +70,7 @@ important files/directories.
 
 Good fit for Linux since "everything is a "file"\*.  
 
-Typically implemented by using a database
+Historically implemented using a database
 of file hashes and scheduled checking.
 
 ![bg right:30%](images/26-broken_hdd.jpg)
@@ -111,8 +111,6 @@ total  access  modify  filename
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Kārlis Dambrāns (CC BY 2.0)" -->
 ## SELinux and AppArmor
-**S**ecurity **E**nhanced Linux.  
-  
 Extends the basic access control system
 consisting of file permissions.  
 
@@ -164,7 +162,7 @@ Designed to primarily monitor security related events.
 
 Generated audit records can be consumed by a user-space application for processing/storage.  
   
-Only supports one consumer at a time\*.
+Only supports one "consumer" at a time\*.
 
 ![bg right:30%](images/26-bird.jpg)
 
@@ -197,7 +195,7 @@ type=USER_CMD msg=audit(1700115169.839:611):
 pid=8527 uid=1900 auid=1900 ses=1
 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 msg='cwd="/var/www/html/cgi.bin" cmd="whoami" exe="/usr/bin/sudo"
-terminal=pts/3 res=success'UID="webapp" AUID="webapp"
+terminal=pts/3 res=success UID="webapp" AUID="webapp"
 
 [...]
 
@@ -246,10 +244,7 @@ are other audit framework consumers.
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Martin Fisch (CC BY 2.0)" -->
-## kprobes and eBPF
-kprobes can be used to dynamically instrument
-most kernel functions/routines.  
-
+## Transition to eBPF
 eBPF enables developers to create small programs
 that can be executed in "kernel-space" when
 hooked events occur and do anything\*!
@@ -294,18 +289,13 @@ As with other inspection-based logging,
 it ain't always easy to understand
 why something is happening.
 
+Should auditd operate in
+"fail open" or "fail closed"?
+
 ![bg right:30%](images/26-outdoors_pcb.jpg)
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Jorge Franganillo (CC BY 2.0)" -->
 ## Wrapping up
-We'll play with auditbeat
-in the next lab.  
-
-If you can't wait, I recommend
-installing and configuring Falco
-to detect if a Docker container
-tries to spawn a shell/initiate
-a network connection.
 
 ![bg right:30%](images/26-forest.jpg)

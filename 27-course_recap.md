@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Course recap"
@@ -75,8 +75,7 @@ which consist of three stages:
 Plugins (_"functions"_) are provided to
 ingest, manipulate and store data.
 
-Writes log events to one or more
-OpenSearch indices.
+Writes log events to OpenSearch indices.
 
 ![bg right:30%](images/27-book_and_logs.jpg)
 
@@ -84,7 +83,7 @@ OpenSearch indices.
 <!-- _footer: "%ATTRIBUTION_PREFIX% Halfrain (CC BY-SA 2.0)" -->
 ## OpenSearch
 Search engine/"document database"
-based on Apache Lucene.  
+powered by Apache Lucene under the hood.  
 
 Fork of Elastic's Elasticsearch -
 much of the documentation/tutorials
@@ -99,11 +98,14 @@ analyze/monitor log events.
 <!-- _footer: "%ATTRIBUTION_PREFIX% Halfrain (CC BY-SA 2.0)" -->
 Log events are stored as "documents".
 
-These are tied to an "index", which can be used to group similar documents.  
+These are tied to an "index", which can
+be used to group _similar_ documents.  
 
-An index consists of one or more "shards" that are used to actually store the data on disk.  
+An index consists of one or more "shards" that
+are used to actually store the data on disk.  
 
-Shards can be spread over multiple nodes to improve resiliency and search performance.
+Shards can be spread over multiple nodes
+to improve capacity/resiliency/performance.
 
 ![bg right:30%](images/27-vintage_machine.jpg)
 
@@ -119,7 +121,7 @@ Depending on your preferences, you can use
 **P**ipe **P**rocessing **L**anguage or
 **S**tructured **Q**uery **L**anguage.  
 
-LQL and DQL are the most commonly used.
+DQL and LQL are the most commonly used.
 
 ![bg right:30%](images/27-vintage_machine.jpg)
 
@@ -166,11 +168,13 @@ average value of a specific field
 (_metric aggregation example_).  
 
 "terms" works a bit like `uniq -c`:
-counts the occurences of unique
+counts the occurrences of unique
 field values in documents
 (_bucket aggregation example_)
 
 ![bg right:30%](images/27-vintage_machine.jpg)
+
+<!-- https://docs.opensearch.org/latest/aggregations/ -->
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Halfrain (CC BY-SA 2.0)" -->
@@ -180,8 +184,8 @@ aggregate on their value.
 
 Luckily, a field of the type
 "keyword" is automatically created
-for all text fields shorter with
-a value shorter than 256 characters.  
+for all text fields with a value
+shorter than 257 characters.  
 
 To aggregate on text field "login\_method",
 utilize the field "login\_method.keyword".
@@ -197,7 +201,65 @@ Query and visualize data stored data.
 
 Administration and configuration tasks.
 
+If new fields appear in log events after
+an **index pattern** has been created,
+remember to refresh field list.
+
 ![bg right:30%](images/27-pixel_map.jpg)
+
+---
+<!-- _footer: "%ATTRIBUTION_PREFIX% Steven Kay (CC BY-SA 2.0)" -->
+**Let's have a quick re-tour!**
+
+![bg right:30%](images/27-pixel_map.jpg)
+
+---
+![bg center 100%](images/27-opensearch_home.png)
+
+---
+![bg center 100%](images/27-opensearch_home_menu.png)
+
+---
+![bg center 100%](images/27-opensearch_home_menu_dashboard.png)
+
+---
+![bg center 100%](images/27-opensearch_management_menu.png)
+
+---
+![bg center 100%](images/27-opensearch_management_create_pattern.png)
+
+---
+![bg center 100%](images/27-opensearch_pattern_define.png)
+
+---
+![bg center 100%](images/27-opensearch_pattern_time_field.png)
+
+---
+![bg center 100%](images/27-opensearch_pattern_created.png)
+
+---
+![bg center 100%](images/27-opensearch_menu_discover.png)
+
+---
+![bg center 100%](images/27-opensearch_discover.png)
+
+---
+![bg center 100%](images/27-opensearch_discover_field_filter.png)
+
+---
+![bg center 100%](images/27-opensearch_discover_time_filter.png)
+
+---
+![bg center 100%](images/27-opensearch_discover_dql_filter.png)
+
+---
+![bg center 100%](images/27-opensearch_discover_enable_lql.png)
+
+---
+![bg center 100%](images/27-opensearch_discover_lql_filter.png)
+
+---
+![bg center 100%](images/27-opensearch_refresh_field_list.png)
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% O. Hainaut, ESO (CC BY 2.0)" -->
