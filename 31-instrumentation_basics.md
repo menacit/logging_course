@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2023 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Instrumenting application"
@@ -37,8 +37,10 @@ We've talked about the pros/cons of
 **inspection-based** and
 **instrumented** logging.  
   
+(Basically more detailed context)
+
 Let's try to put our knowledge
-to good use!
+to good use by implementing some!
 
 ![bg right:30%](images/31-welding.jpg)
 
@@ -48,7 +50,7 @@ to good use!
 Small HTTP API to support
 gift procurement during Christmas.  
 
-Kids can add an item
+(Un-naughty) kids can add an item
 to their **wish list**.  
 
 Elves can review wish list
@@ -56,25 +58,6 @@ and add items to **gift list**.
 
 Santa Claus is root and can
 do whatever he pleases! 
-
-![bg right:30%](images/31-snow_station.jpg)
-
----
-<!-- _footer: "%ATTRIBUTION_PREFIX% Tobin (CC BY-SA 2.0)" -->
-### Available end-points
-```python
-@app.route('/api/wishes')
-def handle_wishes():
-  user, privileges = authenticate(request)
-
-[...]
-
-@app.route('/api/gifts')
-def handle_gifts():
-  user, privileges = authenticate(request)
-
-[...]
-```
 
 ![bg right:30%](images/31-snow_station.jpg)
 
@@ -95,6 +78,25 @@ privileges = {
   'sindy': ['make_wish'],
   'greta': []
 }
+```
+
+![bg right:30%](images/31-snow_station.jpg)
+
+---
+<!-- _footer: "%ATTRIBUTION_PREFIX% Tobin (CC BY-SA 2.0)" -->
+### Available end-points
+```python
+@app.route('/api/wishes')
+def handle_wishes():
+  user, privileges = authenticate(request)
+
+[...]
+
+@app.route('/api/gifts')
+def handle_gifts():
+  user, privileges = authenticate(request)
+
+[...]
 ```
 
 ![bg right:30%](images/31-snow_station.jpg)
@@ -144,7 +146,7 @@ def handle_wishes():
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Theo Crazzolara (CC BY 2.0)" -->
-## Let's implement some logging!
+**Let's implement some logging!**
 
 ![bg right:30%](images/31-lightbulb.jpg)
 
@@ -786,6 +788,8 @@ rlog.info(
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Jonathan Brandt (CC0 1.0)" -->
-## Let's wrap this up, shall we?
+Let's wrap this up, shall we?
+
+Any thoughts or questions?
 
 ![bg right:30%](images/31-tumbler.jpg)

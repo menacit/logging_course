@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: AI/ML"
@@ -253,13 +253,11 @@ Utilize a third-party provider like
 ChatGPT, Amazon Bedrock and DeepSeek.
 
 Option to use self-hostable solution
-like Cohere (\$\$\$).  
+like Cohere (\$\$\$) or open models.  
 
-"Experimental support" for "open models"
-that may be self-hosted.  
-
-No nice "ChatGPT"-like UI provided
-out-of-the-box, mainly APIs.
+Work in progress to integrate it into
+OpenSearch Dashboards, currently
+mainly exposed through APIs.
 
 ![bg right:30%](images/30-retro_monitor.jpg)
 

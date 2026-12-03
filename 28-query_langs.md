@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Alternative query languages"
@@ -52,11 +52,17 @@ Default option in OpenSearch Dashboards.
 Aims to simplify common use-cases
 for data filtering.
 
+No syntax to express aggregations
+or "must \+ should" (scoring).
+
 ![bg right:30%](images/28-server_rack.jpg)
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Thierry Ehrmann (CC BY 2.0)" -->
 ```
+# Search for words in any field
+"login failed"
+
 # Search for documents containing
 # specified string in username field
 user:mallory
@@ -66,6 +72,13 @@ user:mallory
 # of wildcards and nummeric filters
 hostname:db-*.int.example.org \
 and (log_level >= 5 or type:exception)
+
+# Search for words "login" or "failed"
+login failed
+
+# Search for any field contain the
+# string "crypt" ("decrypt"/"encrypt"/...)
+*crypt*
 ```
 
 ![bg right:30%](images/28-server_rack.jpg)
@@ -78,7 +91,11 @@ and (log_level >= 5 or type:exception)
 Comfortable for UNIX power-users
 and veterans of Splunk/Logpoint.  
 
-Supports easy runtime field creation.
+Supports easy runtime field creation
+and other advanced features.
+
+Project seems to be heavily pushing
+it to replace DQL long-term.
 
 ![bg right:30%](images/28-rusty_silos.jpg)
 
@@ -113,7 +130,10 @@ https://docs.opensearch.org/latest/search-plugins/sql/ppl/index/
 
 Many developers and sysadmins are
 already proficient in SQL,
-making it a great option.
+enabling easy onboarding.
+
+Enables us to treat OpenSearch like
+a traditional relational database.
 
 ![bg right:30%](images/28-mirror_spheres.jpg)
 
@@ -141,6 +161,24 @@ GROUP BY source_ip;
 <!--
 https://docs.opensearch.org/latest/search-plugins/sql/sql/index/
 -->
+
+---
+<!-- _footer: "%ATTRIBUTION_PREFIX% Stig Nygaard (CC BY 2.0)" -->
+## The downsides
+When developing detection rules,
+you'll quickly hit the limits of DQL.
+
+Due to complexities of translating
+PPL/SQL to LQL (very different), 
+some errors may occur that are
+quite tricky to debug.
+
+SQL support is immature.
+
+Some functionality in OpenSearch
+components only support LQL or PPL.
+
+![bg right:30%](images/28-little_gunver.jpg)
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Halfrain (CC BY-SA 2.0)" -->
