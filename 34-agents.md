@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Agents"
@@ -35,7 +35,7 @@ style: |
 <!-- _footer: "%ATTRIBUTION_PREFIX% Miguel Discart (CC BY-SA 2.0)" -->
 Some applications/devices support
 logging using standard protocols
-like Syslog, GELF and plain HTTP.  
+like Syslog, GELF and ordinary HTTPS.  
 
 In many cases, we need to utilize
 end-point software to collect and
@@ -80,7 +80,7 @@ such as file, systemd's journal and
 the Windows event log.
 
 Supports wide-range of outputs, including
-Fluentd, Logstash Data Prepper and
+Fluentd, Logstash, Data Prepper and
 directly writing to OpenSearch API.
 
 ![bg right:30%](images/34-bees.jpg)
@@ -304,11 +304,8 @@ Can record flow data and decode
 a hand-full of common protocols
 for payload monitoring.  
   
-Commonly used as a bandage for
-systems that have limited log
-production capabilities.
-
-Can monitor span/tap port.
+Wanna monitor a whole network?
+Connect it to a span/tap port.
 
 ![bg right:30%](images/34-payphone.jpg)
 

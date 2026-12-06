@@ -110,8 +110,7 @@ searching and analysis first!
 <!-- _footer: "%ATTRIBUTION_PREFIX% Pyntofmyld (CC BY 2.0)" -->
 ## Semantic queries
 Traditionally, we've relied on
-lexical/"keyword"-based searching.  
-
+lexical/"keyword"-based searching:
 > Give me all logs containing the
 > string "authentication".
 
@@ -129,7 +128,7 @@ is "preambling" in our queries.
 <!-- _footer: "%ATTRIBUTION_PREFIX% Kojach (CC BY 2.0)" -->
 ## Conversational searching
 Takes NLP one stage further by performing
-a similar process for search results.
+a similar process for the search results.
 
 Often involves usage of a
 **L**arge **L**anguage **M**odels, like ChatGPT.  
@@ -177,6 +176,8 @@ through OpenSearch Dashboards.
 The easiest one to use relies on the
 unsupervised **R**andom **C**ut **F**orest algorithm
 to compute anomaly grades/confidence scores.  
+
+Cheap, compared to LLM analysis.
   
 Let's take it for a spin!
 
@@ -226,19 +227,15 @@ Curious to learn more? Have a look at the
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Eric Nielsen (CC BY 2.0)" -->
 ## Semantic queries
-Provides pre-trained
+OpenSearch provides pre-trained
 sentence transformation models. 
 
 Processing implemented through
 OpenSearch ingest and search pipelines
 (not to be confused with Logstash pipelines).
 
-Can be combined with traditional
-keyword-based approaches to
-create "hybrid queries".  
-  
-If you wanna play around, check out the
-[semantic search tutorial](https://opensearch.org/docs/latest/ml-commons-plugin/semantic-search/).
+How we've traditional done it.
+The downside: quite tricky to setup.  
 
 ![bg right:30%](images/30-abandoned_house.jpg)
 
@@ -247,13 +244,36 @@ https://opensearch.org/blog/semantic-search-solutions/
 -->
 
 ---
+<!-- _footer: "%ATTRIBUTION_PREFIX% Eric Nielsen (CC BY 2.0)" -->
+## Agentic search
+Reviews index fields and generates
+LQL searches using a LLM based
+on a user prompt.
+
+Supports conversation memory for
+context-based queries.
+
+Other neat use-cases includes
+["LLM-as-a-Judge"](https://docs.opensearch.org/latest/tutorials/llm-as-a-judge-tutorial/) for filtering
+out irrelevant search results.
+
+![bg right:30%](images/30-abandoned_house.jpg)
+
+<!--
+https://opensearch.org/blog/opensearch-3-4s-agentic-search-in-opensearch-dashboards-hands-on-use-cases-and-examples/
+https://docs.opensearch.org/latest/vector-search/ai-search/agentic-search/index/
+-->
+
+---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Marcin Wichary (CC BY 2.0)" -->
-## Conversational searching
+## Configuring a LLM provider
 Utilize a third-party provider like
 ChatGPT, Amazon Bedrock and DeepSeek.
 
 Option to use self-hostable solution
 like Cohere (\$\$\$) or open models.  
+
+Mix-and-match to optimize cost/performance.
 
 Work in progress to integrate it into
 OpenSearch Dashboards, currently
@@ -267,11 +287,6 @@ https://opensearch.org/docs/latest/search-plugins/conversational-search/
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Brendan J (CC BY 2.0)" -->
-Just an appetizer, I'm far from
-an expert in this area!  
-
-The features are right there, 
-especially anomaly detection -
-take them for a spin if you're interested.
+## Wrapping up
 
 ![bg right:30%](images/30-arrow_keys.jpg)

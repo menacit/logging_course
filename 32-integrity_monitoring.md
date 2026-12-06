@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Integrity monitoring"
@@ -36,36 +36,10 @@ style: |
 So you wanna protect the integrity of
 your files and perhaps the whole system?  
 
-Several options besides simple FIMs.  
-  
-Let's talk about some of them!
+A FIM is a good start and there
+are plenty of (free) options.
 
 ![bg right:30%](images/32-abandoned_factory.jpg)
-
----
-<!-- _footer: "%ATTRIBUTION_PREFIX% Kevin Dooley (CC BY 2.0)" -->
-## General considerations
-Continuous or scheduled detection?  
-
-CRUD or just C~~R~~UD?
-  
-Platform support?    
-  
-Overlap with other security software?
-  
-![bg right:30%](images/32-plants.jpg)
-
----
-<!-- _footer: "%ATTRIBUTION_PREFIX% Adam Greig (CC BY-SA 2.0)" -->
-## FOSS providing FIM
-- Tripwire Open Source
-- Samhain
-- OSSEC / Wazuh agent
-- osquery
-- auditd
-- **Auditbeat**
-
-![bg right:30%](images/32-outdoors_computer.jpg)
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Adam Lusch (CC BY-SA 2.0)" -->
@@ -171,7 +145,11 @@ any other logs if the system
 has been compromised?  
   
 I've told you that you shouldn't,
-but that ain't always very practical. 
+but a system's trustworthiness
+is not binary.
+
+An attacker how has owned a web
+service isn't necessarily root.
   
 Let's talk a bit about boot and
 runtime integrity protection...
@@ -184,8 +162,6 @@ runtime integrity protection...
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Jusotil 1943 (CC0 1.0)" -->
 ## What's "secure boot"?
-Not just a thing to make neckbeards mad!  
-  
 Utilizes cryptographic signatures during
 the computer's boot process to prevent
 execution of untrusted firmware,
@@ -193,10 +169,9 @@ loaders and operating systems.
   
 Each component in the boot chain is
 responsible for verifying the next.
-  
-Most systems ship with a trust store
-managed by Microsoft, some support
-configuration of custom keys/CAs.  
+
+Ideally, the trusted software we boot
+don't permit disabling of activity logging.  
 
 ![bg right:30%](images/32-rusted_cards.jpg)
 
@@ -275,8 +250,6 @@ about basic FIMs.
 Usage of immutable systems
 surely simplifies monitoring
 of state changes.
-
-TPM \+ Measured boot \+ IMA \~= \<3  
 
 While improving trust in the
 system, there may still be

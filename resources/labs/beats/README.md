@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 X-Context: Logging course - Auditbeat collection/analysis lab
 -->
@@ -134,6 +134,11 @@ To avoid issues when completing the meritorious lab tasks, make sure to disable 
 "file\_integrity" module after results have been documented. FIM functionality can also be
 implemented by configuring "file system rules" in the "auditd" module configuration, but this
 is not required to complete tha lab exercise.
+
+
+### Enabling of recursive monitoring
+When monitoring a directory for changes, auditbeat does automatically monitor activity in its
+subdirectories. To change this behavior, explicit configuration is required.
 
 
 ### Links
