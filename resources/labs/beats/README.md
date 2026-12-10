@@ -137,7 +137,7 @@ is not required to complete tha lab exercise.
 
 
 ### Enabling of recursive monitoring
-When monitoring a directory for changes, auditbeat does automatically monitor activity in its
+When monitoring a directory for changes, auditbeat does not automatically monitor activity in its
 subdirectories. To change this behavior, explicit configuration is required.
 
 

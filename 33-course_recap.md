@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Course recap"
@@ -56,19 +56,12 @@ mainly due to its flexibility.
 OpenSearch provides support for queries
 using LQL, DQL, PPL and SQL.  
 
-DQL aims to be easy to use for filtering,
-but lack advanced aggregation features.  
-  
-PPL is designed to ease on-boarding of
-shell lovers and users used to other
-SIEMs like Splunk.  
-
-SQL provides a query language known by
-many developers and data scientists.
-
 DQL, PPL and SQL gets translated to LQL,
 with varying degrees of success and
 quality of error messages.
+
+Done with everything else?
+Revisit the "Playing with PPL" exercise.
  
 ![bg right:30%](images/33-singapore_gardens.jpg)
 
@@ -79,32 +72,17 @@ While a centralized log solution can
 act as a data source for AI/ML, it
 may also improve the search and
 analysis experience.  
-
-OpenSearch provides several pre-trained
-freely available for usage\*.  
   
 The RCF algorithm is commonly used
 for anomaly detection.  
 
 NLP and LLMs can be used to provide
-semantic and conversational queries.
+semantic and conversational searching.
+
+Wanna learn more? Check out the
+documentation for "Agentic searches".
  
 ![bg right:30%](images/33-stones_moss.jpg)
-
----
-<!-- _footer: "%ATTRIBUTION_PREFIX% Rob Hurson (CC BY-SA 2.0)" -->
-## Instrumenting applications
-Usage of templating/data binding to reduce
-repetition and ease instrumentation process.  
-
-Usage of libraries capable of producing
-structured logs using JSON or similar
-well-supported format.  
-
-Using domain-specific knowledge to implement
-detection of malicious/suspicious behavior. 
- 
-![bg right:30%](images/33-radio_outpost.jpg)
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% William Warby (CC BY 2.0)" -->
@@ -123,9 +101,25 @@ detection of untrusted/manipulated software.
   
 Not bulletproof, but an improvement.
   
-(Side-quest into disk cloning/forensics)
+(Side-quest into disk snapshots/forensics)
 
 ![bg right:30%](images/33-monkey.jpg)
+
+---
+<!-- _footer: "%ATTRIBUTION_PREFIX% Rob Hurson (CC BY-SA 2.0)" -->
+## Logging agents
+Overview of high-level requirements
+(encryption, authentication, filtering, etc!).
+
+Main focus on "Elastic Beats".
+
+Small data shippers with focus on
+collection from one data source\*.
+
+"libbeat" provides everything
+that they have in common.
+
+![bg right:30%](images/33-radio_outpost.jpg)
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Marcin Wichary (CC BY 2.0)" -->

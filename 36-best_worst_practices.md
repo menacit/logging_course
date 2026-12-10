@@ -1,5 +1,5 @@
 ---
-SPDX-FileCopyrightText: © 2025 Menacit AB <foss@menacit.se>
+SPDX-FileCopyrightText: © 2026 Menacit AB <foss@menacit.se>
 SPDX-License-Identifier: CC-BY-SA-4.0
 
 title: "Logging course: Best and worst practices"
@@ -228,7 +228,7 @@ https://sigmahq.io/
 
 ---
 <!-- _footer: "%ATTRIBUTION_PREFIX% Martin Fisch (CC BY 2.0)" -->
-## UTC is your friend
+## UTC/RFC 3339 is your friend
 
 ![bg right:30%](images/36-albatross.jpg)
 
